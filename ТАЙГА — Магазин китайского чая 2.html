@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТАЙГА — Магазин китайского чая</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600&family=Noto+Serif+SC:wght@200;400;700&family=Raleway:wght@300;400&display=swap');
+
+        :root {
+            --ink-black: #1a1a1a;
+            --paper: #F7F3EB;
+            --paper-dark: #EDE8DC;
+            --bamboo: #8B7355;
+            --tea-green: #4A6741;
+            --seal-red: #B22E2E;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: var(--paper);
+            color: var(--ink-black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Текстура бумаги */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(139,115,85,0.2);
+            position: sticky;
+            top: 0;
+            background: rgba(247, 243, 235, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--ink-black);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .logo span {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            color: var(--bamboo);
+            margin-left: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink-black);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--tea-green); }
+
+        /* Стили для кнопки заказа в меню */
+        .nav-order-btn {
+            border: 1px solid var(--ink-black);
+            padding: 5px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-order-btn:hover {
+            background-color: var(--ink-black);
+            color: var(--paper) !important;
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 60px 0;
+        }
+
+        .hero-bg-char {
+            position: absolute;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 300px;
+            color: var(--ink-black);
+            opacity: 0.05;
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            letter-spacing: 10px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--ink-black);
+            opacity: 0.7;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid var(--ink-black);
+            color: var(--ink-black);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--ink-black);
+            color: var(--paper);
+        }
+
+        /* ================= SECTIONS ================= */
+        section { padding: 80px 0; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background: var(--bamboo);
+            margin: 15px auto 0;
+        }
+
+        .section-title span {
+            font-family: 'Noto Serif SC', serif;
+            color: var(--bamboo);
+            opacity: 0.5;
+            font-size: 18px;
+        }
+
+        /* ================= CATALOG GRID ================= */
+        .category-header {
+            grid-column: 1 / -1;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(139,115,85,0.2);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .category-header h3 {
+            font-size: 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(139,115,85,0.15);
+            padding: 25px;
+            transition: transform 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .card-name {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: var(--ink-black);
+        }
+
+        .card-cn {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 14px;
+            color: var(--bamboo);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card-section {
+            margin-bottom: 12px;
+        }
+
+        .card-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--tea-green);
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .card-text {
+            font-size: 13px;
+            color: var(--ink-black);
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            font-size: 11px;
+            color: var(--ink-black);
+            opacity: 0.6;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ================= CULTURE ================= */
+        .culture-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .culture-col-block {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 1px solid rgba(139,115,85,0.3);
+        }
+
+        .culture-col-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--ink-black);
+        }
+
+        .culture-col-text {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .quote-box {
+            margin-top: 30px;
+            border-top: 1px solid rgba(139,115,85,0.3);
+            border-bottom: 1px solid rgba(139,115,85,0.3);
+            padding: 20px 0;
+            text-align: center;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            color: var(--ink-black);
+        }
+
+        /* ================= BREWING ================= */
+        .brew-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .brew-step-num {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 40px;
+            color: var(--bamboo);
+            opacity: 0.3;
+            margin-bottom: 10px;
+        }
+
+        .brew-step h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .brew-step p {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .steps-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(139,115,85,0.1);
+        }
+
+        .step-num {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 24px;
+            opacity: 0.1;
+            font-weight: 700;
+        }
+
+        .step-content h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .step-content p {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* ================= ORDER INSTRUCTION SECTION ================= */
+        .instruction-box {
+            background: rgba(255,255,255,0.6);
+            border: 1px solid rgba(139,115,85,0.2);
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .instruction-step {
+            display: flex;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+
+        .instruction-num {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 24px;
+            color: var(--bamboo);
+            opacity: 0.6;
+            margin-right: 20px;
+            min-width: 30px;
+        }
+
+        .instruction-content h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .instruction-content p {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .instruction-btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: var(--ink-black);
+            color: var(--paper);
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .info-item h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: var(--bamboo);
+        }
+
+        .info-item p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            font-size: 10px;
+            opacity: 0.4;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .culture-content { grid-template-columns: 1fr; }
+            .brew-grid { grid-template-columns: 1fr 1fr; }
+            nav ul { gap: 15px; flex-wrap: wrap; justify-content: center;}
+            .instruction-box { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">ТАЙГА <span>泰加茶铺</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#catalog">Чай</a></li>
+                    <li><a href="#culture">Культура</a></li>
+                    <li><a href="#brewing">Как пить</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                    <!-- Кнопка заказа -->
+                    <li><a href="#order-instruction" class="nav-order-btn">Заказать</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-char">茶</div>
+        <div class="container">
+            <h1>Путь вкуса.<br>Путь тишины.</h1>
+            <p>Магазин китайского чая и посуды в Сургуте</p>
+            <a href="#catalog" class="btn">Выбрать чай</a>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog">
+        <div class="container">
+            <div class="section-title">
+                <span>精选</span>
+                <h2>Наш Чай</h2>
+            </div>
+
+            <div class="grid">
+                <!-- Улун -->
+                <div class="category-header">
+                    <h3>Улун</h3>
+                    <span style="font-family:'Noto Serif SC'; opacity:0.5;">乌龙茶</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Да Хун Пао Мивэй</div>
+                    <span class="card-cn">大红袍 味韵</span>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Вкус плотный, сладковатый, чуть терпкий, минеральный, с освежающим послевкусием.</div>
+                    </div>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Особенности</span>
+                        <div class="card-text">Мягкая версия классического Да Хин Пао. Для тех, кто только знакомится с улунами.</div>
+                    </div>
+
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95–100°C · 5 г / 100 мл · 15–20 сек</div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Воздействие:</span>
+                        <span>Согревающее, умеренно тонизирующее</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Да Хин Пао 888</div>
+                    <span class="card-cn">大红袍 八百八</span>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Крепкий, многогранный вкус: от маслянисто-сладковатого к терпкому. Аромат насыщенный, хлебно-цветочный.</div>
+                    </div>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Особенности</span>
+                        <div class="card-text">Средняя прожарка. Баланс между мягкостью и глубиной.</div>
+                    </div>
+
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95–100°C · 5 г / 100 мл · 20–30 сек</div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Воздействие:</span>
+                        <span>Расслабляющее, медитативное</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Да Хин Пао 100 500</div>
+                    <span class="card-cn">大红袍 百年五</span>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Аромат насыщенный, хлебно-цветочный, стойкий. Вкус плотный, мягкий, маслянистый. Терпкость только в концентрации.</div>
+                    </div>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Особенности</span>
+                        <div class="card-text">Премиальный сорт со старых кустов. Множество проливов с меняющимся вкусом.</div>
+                    </div>
+
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">100°C · 5 г / 100 мл · 10–15 сек, далее +5 сек</div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Воздействие:</span>
+                        <span>Тонизирующее, медитативное</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Габа Алишань</div>
+                    <span class="card-cn">伽巴阿里山</span>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Хлебно-пряный аромат, нежный сладковатый вкус с приятным послевкусием.</div>
+                    </div>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Особенности</span>
+                        <div class="card-text">ГАБА-ферментация: листья в азоте — усиленная сладость и кремовость.</div>
+                    </div>
+
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">90–95°C · 5 г / 100 мл · 15–25 сек</div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Воздействие:</span>
+                        <span>Тонизирующее, медитативное</span>
+                    </div>
+                </div>
+
+                <!-- Красный -->
+                <div class="category-header">
+                    <h3>Красный чай</h3>
+                    <span style="font-family:'Noto Serif SC'; opacity:0.5;">红茶</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Дянь Хун</div>
+                    <span class="card-cn">滇红</span>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Мёдо-карамельная сладость с нотами сухофруктов, табака и лёгкой пряности. Аромат тёплый, с тонами патоки и инжира.</div>
+                    </div>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Особенности</span>
+                        <div class="card-text">Провинция Юньнань, высокогорные плантации. Крупнолистовой, с золотыми почками.</div>
+                    </div>
+
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">90–95°C · 3–4 г / 200 мл · 3–4 мин или проливами 20–30 сек</div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Воздействие:</span>
+                        <span>Бодрость общения</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Сяо Чжун</div>
+                    <span class="card-cn">小种</span>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Дымный, древесный вкус: смола, сушёные ягоды, жжёный сахар. Аромат копчёный, с глубоким сладким послевкусием.</div>
+                    </div>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Особенности</span>
+                        <div class="card-text">Фуцзянь. Листья коптили над ольховой щепой — отсюда дымный характер.</div>
+                    </div>
+
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95–100°C · 4 г / 150 мл · проливы 20–40 сек, до 8 раз</div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Воздействие:</span>
+                        <span>Легкая эйфория</span>
+                    </div>
+                </div>
+
+                <!-- Пуэр -->
+                <div class="category-header">
+                    <h3>Пуэр</h3>
+                    <span style="font-family:'Noto Serif SC'; opacity:0.5;">普洱茶</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Вишневый</div>
+                    <span class="card-cn">樱桃普洱</span>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Сладкий, округлый вкус: спелая вишня, чёрная смородина. Землистая глубина и мягкая сладость.</div>
+                    </div>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Особенности</span>
+                        <div class="card-text">Шу Пуэр с ягодным профилем. Мягкий и доступный — точка входа в мир пуэра.</div>
+                    </div>
+
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">100°C · 5 г / 100 мл · 15–30 сек, до 10 проливов</div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Воздействие:</span>
+                        <span>Ясная бодрость</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Золотой квадратик</div>
+                    <span class="card-cn">金砖</span>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Плотный, бархатистый: тёмный шоколад, орехи, выдержанные фрукты. Аромат — кожа, старое дерево.</div>
+                    </div>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Особенности</span>
+                        <div class="card-text">Премиальный Шу Пуэр с выдержкой. Раскрывается постепенно, пролив за проливом.</div>
+                    </div>
+
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">100°C · 5 г / 100 мл · ополаскивание 5 сек, далее 20–40 сек</div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Воздействие:</span>
+                        <span>Уверенная бодрость</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Красный иероглиф</div>
+                    <span class="card-cn">红字</span>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Чернослив, сухофрукты, лёгкая дымка и длинное сладкое послевкусие. Аромат — древесные и пряные ноты.</div>
+                    </div>
+                    
+                    <div class="card-section">
+                        <span class="card-label">Особенности</span>
+                        <div class="card-text">Авторский Шу Пуэр с красным иероглифом. Оптимальная выдержка — готов к дегустации.</div>
+                    </div>
+
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">100°C · 5 г / 100 мл · 20–40 сек. Ополаскивание обязательно. До 12 проливов.</div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Воздействие:</span>
+                        <span>Глубокое расслабление</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Дополнительная кнопка заказа внизу каталога -->
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#order-instruction" class="btn">Как оформить заказ?</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Instruction Section -->
+    <section id="order-instruction" style="background: rgba(255,255,255,0.3);">
+        <div class="container">
+            <div class="section-title">
+                <span>订单</span>
+                <h2>Как заказать чай</h2>
+            </div>
+
+            <div class="instruction-box">
+                <div class="instruction-step">
+                    <div class="instruction-num">壹</div>
+                    <div class="instruction-content">
+                        <h4>Выберите товары</h4>
+                        <p>Нажмите на кнопку ниже, чтобы перейти в наш электронный каталог. Выберите понравившиеся сорта чая или посуду и добавьте их в корзину.</p>
+                    </div>
+                </div>
+
+                <div class="instruction-step">
+                    <div class="instruction-num">贰</div>
+                    <div class="instruction-content">
+                        <h4>Оформите заявку</h4>
+                        <p>В корзине заполните контактные данные (Имя и Телефон). Это необходимо, чтобы мы могли связаться с вами для уточнения деталей доставки.</p>
+                    </div>
+                </div>
+
+                <div class="instruction-step">
+                    <div class="instruction-num">叁</div>
+                    <div class="instruction-content">
+                        <h4>Ждите подтверждения</h4>
+                        <p>Мы свяжемся с вами в ближайшее время, чтобы подтвердить заказ и обсудить удобную доставку или самовывоз.</p>
+                    </div>
+                </div>
+
+                <div class="instruction-btn-container">
+                    <a href="https://b2b.moysklad.ru/public/VqzPIaJIRKVu/catalog?categoryId=abe42fec-97a6-11f0-0a80-0df40031ae8e" target="_blank" class="btn" style="background-color: var(--ink-black); color: var(--paper);">Перейти в каталог заказов</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture Section -->
+    <section id="culture">
+        <div class="container">
+            <div class="section-title">
+                <span>文化</span>
+                <h2>Культура чая</h2>
+            </div>
+            <div class="culture-content">
+                <div>
+                    <div class="culture-col-block">
+                        <div class="culture-col-title">Откуда пришёл чай</div>
+                        <div class="culture-col-text">Легенда гласит, что император Шэнь Нунь открыл чай случайно — листья упали в кипящую воду. В реальности чай пьют в Китае уже более двух тысяч лет. Сначала как напиток здоровья, затем — как искусство и философия.</div>
+                    </div>
+                    <div class="culture-col-block">
+                        <div class="culture-col-title">Почему чай — это культура</div>
+                        <div class="culture-col-text">Чай стал частью китайской души. Его пили поэты и императоры, монахи и торговцы. Он объединял людей за одним столом, становился символом гостеприимства. Пить чай — значит замедлиться и быть здесь.</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="culture-col-block">
+                        <div class="culture-col-title">Чайная церемония</div>
+                        <div class="culture-col-text">Гунфу-ча — не ритуал ради ритуала. Это практика присутствия. Каждое движение осознанно: температура воды, время пролива, подача гостю. Церемония учит вниманию к деталям и уважению к моменту.</div>
+                    </div>
+                    <div class="culture-col-block">
+                        <div class="culture-col-title">Что даёт чай</div>
+                        <div class="culture-col-text">Спокойствие — чай мягко настраивает ум. Внимание — процесс заваривания учит быть в моменте. Общение — заварить чай для гостя — знак уважения. Традицию — быть частью чего-то большего, чем один день.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="quote-box">
+                "Чай — это не просто напиток. Это способ быть собой, замедлиться и увидеть красоту в простом."
+            </div>
+        </div>
+    </section>
+
+    <!-- Brewing Section -->
+    <section id="brewing">
+        <div class="container">
+            <div class="section-title">
+                <span>冲泡</span>
+                <h2>Как заваривать</h2>
+            </div>
+            
+            <div class="brew-grid">
+                <div class="brew-step">
+                    <div class="brew-step-num">壹</div>
+                    <h4>Подготовка</h4>
+                    <p>Пролейте горячую воду по гайвани и чашкам — согреет посуду и раскроет ароматику.</p>
+                </div>
+                <div class="brew-step">
+                    <div class="brew-step-num">贰</div>
+                    <h4>Дозировка</h4>
+                    <p>5 грамм чая на 100 мл воды. Одна столовая ложка с горкой.</p>
+                </div>
+                <div class="brew-step">
+                    <div class="brew-step-num">叁</div>
+                    <h4>Ополаскивание</h4>
+                    <p>Залейте кипятком, 3–5 секунд, сразу слейте. Это «будит» лист.</p>
+                </div>
+                <div class="brew-step">
+                    <div class="brew-step-num">肆</div>
+                    <h4>Заваривание</h4>
+                    <p>Первый пролив — 15 сек. Каждый следующий — на 5 сек дольше.</p>
+                </div>
+            </div>
+
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">伍</div>
+                    <div class="step-content">
+                        <h4>Пейте и наблюдайте</h4>
+                        <p>Каждый пролив даёт новый оттенок. Пейте из маленьких чашек, делайте паузы.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contacts -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="section-title" style="margin-bottom: 40px;">
+                <h2 style="color: var(--paper);">Контакты</h2>
+            </div>
+            
+            <div class="footer-info">
+                <div class="info-item">
+                    <h4>Адрес</h4>
+                    <p>г. Сургут<br>ул. Ленина, 37</p>
+                </div>
+                <div class="info-item">
+                    <h4>Телефон</h4>
+                    <p><a href="tel:89227832710" style="color:white; text-decoration:none;">8 (922) 783-27-10</a></p>
+                </div>
+                <div class="info-item">
+                    <h4>Время работы</h4>
+                    <p>Пн–Вс<br>11:00 — 22:00</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                © 2025 ТАЙГА · Путь вкуса · Путь тишины
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка для якорей
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
