@@ -26,7 +26,6 @@
             overflow-x: hidden;
         }
 
-        /* Текстура бумаги */
         body::before {
             content: '';
             position: fixed;
@@ -44,7 +43,6 @@
             padding: 0 20px;
         }
 
-        /* ================= HEADER ================= */
         header {
             padding: 20px 0;
             text-align: center;
@@ -56,27 +54,49 @@
             z-index: 100;
         }
 
-        .logo {
-            font-size: 24px;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--ink-black);
+        .logo-container {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
             text-decoration: none;
-            display: inline-block;
+            color: var(--ink-black);
+            position: relative;
+            margin-bottom: 10px;
         }
-        
-        .logo span {
+
+        .logo-main {
             font-family: 'Noto Serif SC', serif;
-            font-size: 18px;
-            color: var(--bamboo);
-            margin-left: 10px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-cn { font-size: 24px; opacity: 0.8; }
+
+        .logo-line {
+            width: 40px;
+            height: 2px;
+            background-color: var(--bamboo);
+            margin: 5px 0;
+        }
+
+        .logo-sub {
+            font-family: 'Raleway', sans-serif;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--ink-black);
+            opacity: 0.7;
         }
 
         nav ul {
             list-style: none;
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 15px;
             margin-top: 15px;
             flex-wrap: wrap;
         }
@@ -84,18 +104,17 @@
         nav a {
             text-decoration: none;
             color: var(--ink-black);
-            font-size: 12px;
-            letter-spacing: 2px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             transition: color 0.3s;
         }
 
         nav a:hover { color: var(--tea-green); }
 
-        /* Стили для кнопки заказа в меню */
         .nav-order-btn {
             border: 1px solid var(--ink-black);
-            padding: 5px 15px;
+            padding: 5px 12px;
             transition: all 0.3s ease;
         }
         
@@ -104,7 +123,6 @@
             color: var(--paper) !important;
         }
 
-        /* ================= HERO ================= */
         .hero {
             min-height: 80vh;
             display: flex;
@@ -158,7 +176,6 @@
             color: var(--paper);
         }
 
-        /* ================= SECTIONS ================= */
         section { padding: 80px 0; }
 
         .section-title {
@@ -189,7 +206,6 @@
             font-size: 18px;
         }
 
-        /* ================= CATALOG GRID ================= */
         .category-header {
             grid-column: 1 / -1;
             margin-top: 40px;
@@ -201,9 +217,7 @@
             align-items: baseline;
         }
 
-        .category-header h3 {
-            font-size: 24px;
-        }
+        .category-header h3 { font-size: 24px; }
 
         .grid {
             display: grid;
@@ -226,41 +240,12 @@
             box-shadow: 0 10px 20px rgba(0,0,0,0.05);
         }
 
-        .card-name {
-            font-size: 20px;
-            margin-bottom: 5px;
-            color: var(--ink-black);
-        }
-
-        .card-cn {
-            font-family: 'Noto Serif SC', serif;
-            font-size: 14px;
-            color: var(--bamboo);
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        .card-section {
-            margin-bottom: 12px;
-        }
-
-        .card-label {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--tea-green);
-            font-weight: 600;
-            margin-bottom: 4px;
-            display: block;
-        }
-
-        .card-text {
-            font-size: 13px;
-            color: var(--ink-black);
-            opacity: 0.85;
-            line-height: 1.5;
-        }
-
+        .card-name { font-size: 20px; margin-bottom: 5px; color: var(--ink-black); }
+        .card-cn { font-family: 'Noto Serif SC', serif; font-size: 14px; color: var(--bamboo); margin-bottom: 15px; display: block; }
+        .card-section { margin-bottom: 12px; }
+        .card-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--tea-green); font-weight: 600; margin-bottom: 4px; display: block; }
+        .card-text { font-size: 13px; color: var(--ink-black); opacity: 0.85; line-height: 1.5; }
+        
         .card-footer {
             margin-top: auto;
             font-size: 11px;
@@ -272,7 +257,15 @@
             justify-content: space-between;
         }
 
-        /* ================= CULTURE ================= */
+        .beginner-tag {
+            font-size: 9px;
+            background: rgba(74,103,65,0.1);
+            color: var(--tea-green);
+            padding: 2px 8px;
+            border-radius: 12px;
+            letter-spacing: 1px;
+        }
+
         .culture-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -280,23 +273,9 @@
             align-items: start;
         }
 
-        .culture-col-block {
-            margin-bottom: 25px;
-            padding-left: 20px;
-            border-left: 1px solid rgba(139,115,85,0.3);
-        }
-
-        .culture-col-title {
-            font-size: 18px;
-            margin-bottom: 10px;
-            color: var(--ink-black);
-        }
-
-        .culture-col-text {
-            font-size: 14px;
-            opacity: 0.8;
-            line-height: 1.6;
-        }
+        .culture-col-block { margin-bottom: 25px; padding-left: 20px; border-left: 1px solid rgba(139,115,85,0.3); }
+        .culture-col-title { font-size: 18px; margin-bottom: 10px; color: var(--ink-black); }
+        .culture-col-text { font-size: 14px; opacity: 0.8; line-height: 1.6; }
 
         .quote-box {
             margin-top: 30px;
@@ -310,7 +289,6 @@
             color: var(--ink-black);
         }
 
-        /* ================= BREWING ================= */
         .brew-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -319,55 +297,16 @@
             margin-bottom: 40px;
         }
 
-        .brew-step-num {
-            font-family: 'Noto Serif SC', serif;
-            font-size: 40px;
-            color: var(--bamboo);
-            opacity: 0.3;
-            margin-bottom: 10px;
-        }
+        .brew-step-num { font-family: 'Noto Serif SC', serif; font-size: 40px; color: var(--bamboo); opacity: 0.3; margin-bottom: 10px; }
+        .brew-step h4 { font-size: 16px; margin-bottom: 10px; }
+        .brew-step p { font-size: 12px; opacity: 0.7; }
 
-        .brew-step h4 {
-            font-size: 16px;
-            margin-bottom: 10px;
-        }
+        .steps-list { max-width: 800px; margin: 0 auto; }
+        .step-item { display: flex; gap: 20px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(139,115,85,0.1); }
+        .step-num { font-family: 'Noto Serif SC', serif; font-size: 24px; opacity: 0.1; font-weight: 700; }
+        .step-content h4 { font-size: 16px; margin-bottom: 5px; }
+        .step-content p { font-size: 13px; opacity: 0.8; }
 
-        .brew-step p {
-            font-size: 12px;
-            opacity: 0.7;
-        }
-
-        .steps-list {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .step-item {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid rgba(139,115,85,0.1);
-        }
-
-        .step-num {
-            font-family: 'Noto Serif SC', serif;
-            font-size: 24px;
-            opacity: 0.1;
-            font-weight: 700;
-        }
-
-        .step-content h4 {
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
-
-        .step-content p {
-            font-size: 13px;
-            opacity: 0.8;
-        }
-
-        /* ================= ORDER INSTRUCTION SECTION ================= */
         .instruction-box {
             background: rgba(255,255,255,0.6);
             border: 1px solid rgba(139,115,85,0.2);
@@ -377,39 +316,12 @@
             text-align: left;
         }
 
-        .instruction-step {
-            display: flex;
-            margin-bottom: 25px;
-            align-items: flex-start;
-        }
+        .instruction-step { display: flex; margin-bottom: 25px; align-items: flex-start; }
+        .instruction-num { font-family: 'Noto Serif SC', serif; font-size: 24px; color: var(--bamboo); opacity: 0.6; margin-right: 20px; min-width: 30px; }
+        .instruction-content h4 { font-size: 18px; margin-bottom: 5px; font-family: 'Cormorant Garamond', serif; }
+        .instruction-content p { font-size: 14px; opacity: 0.8; line-height: 1.6; }
+        .instruction-btn-container { text-align: center; margin-top: 40px; }
 
-        .instruction-num {
-            font-family: 'Noto Serif SC', serif;
-            font-size: 24px;
-            color: var(--bamboo);
-            opacity: 0.6;
-            margin-right: 20px;
-            min-width: 30px;
-        }
-
-        .instruction-content h4 {
-            font-size: 18px;
-            margin-bottom: 5px;
-            font-family: 'Cormorant Garamond', serif;
-        }
-
-        .instruction-content p {
-            font-size: 14px;
-            opacity: 0.8;
-            line-height: 1.6;
-        }
-
-        .instruction-btn-container {
-            text-align: center;
-            margin-top: 40px;
-        }
-
-        /* ================= FOOTER ================= */
         footer {
             background: var(--ink-black);
             color: var(--paper);
@@ -417,79 +329,132 @@
             text-align: center;
         }
 
-        .footer-info {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-        }
+        .footer-info { display: flex; justify-content: center; gap: 50px; margin-bottom: 40px; flex-wrap: wrap; }
+        .info-item h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; color: var(--bamboo); }
+        .info-item p { font-size: 14px; opacity: 0.8; }
+        .copyright { font-size: 10px; opacity: 0.4; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
 
-        .info-item h4 {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            color: var(--bamboo);
-        }
-
-        .info-item p {
-            font-size: 14px;
-            opacity: 0.8;
-        }
-
-        .copyright {
-            font-size: 10px;
-            opacity: 0.4;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 20px;
-        }
-
-        /* Mobile Adjustments */
         @media (max-width: 768px) {
             .hero h1 { font-size: 40px; }
             .culture-content { grid-template-columns: 1fr; }
             .brew-grid { grid-template-columns: 1fr 1fr; }
-            nav ul { gap: 15px; flex-wrap: wrap; justify-content: center;}
+            nav ul { gap: 12px; }
             .instruction-box { padding: 20px; }
+            .logo-main { font-size: 24px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
     <header>
         <div class="container">
-            <a href="#" class="logo">ТАЙГА <span>泰加茶铺</span></a>
+            <a href="#" class="logo-container">
+                <div class="logo-main">
+                    <span class="logo-cn">茶</span> ТАЙГА
+                </div>
+                <div class="logo-line"></div>
+                <div class="logo-sub">Магазин китайского чая</div>
+            </a>
+
             <nav>
                 <ul>
+                    <li><a href="#beginners">Для начинающих</a></li>
                     <li><a href="#catalog">Чай</a></li>
                     <li><a href="#culture">Культура</a></li>
                     <li><a href="#brewing">Как пить</a></li>
                     <li><a href="#contacts">Контакты</a></li>
-                    <!-- Кнопка заказа -->
                     <li><a href="#order-instruction" class="nav-order-btn">Заказать</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
     <section class="hero">
         <div class="hero-bg-char">茶</div>
         <div class="container">
             <h1>Путь вкуса.<br>Путь тишины.</h1>
             <p>Магазин китайского чая и посуды в Сургуте</p>
-            <a href="#catalog" class="btn">Выбрать чай</a>
+            <a href="#beginners" class="btn">С чего начать?</a>
         </div>
     </section>
 
-    <!-- Catalog Section -->
+    <!-- НОВЫЙ РАЗДЕЛ: ДЛЯ НАЧИНАЮЩИХ -->
+    <section id="beginners" style="background: rgba(255,255,255,0.35);">
+        <div class="container">
+            <div class="section-title">
+                <span>入门推荐</span>
+                <h2>Советую для тех, кто начинает</h2>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-name">Бай Му Дань <span class="beginner-tag">Белый чай</span></div>
+                    <span class="card-cn">白牡丹</span>
+                    <div class="card-section">
+                        <span class="card-label">Почему подходит</span>
+                        <div class="card-text">Мягкий, сладкий, без горечи. Аромат абрикоса и мёда успокаивает и раскрывает мир белого чая.</div>
+                    </div>
+                    <div class="card-footer"><span>Температура:</span><span>85–90°C</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Да Хун Пао Мивэй <span class="beginner-tag">Улун</span></div>
+                    <span class="card-cn">大红袍 味韵</span>
+                    <div class="card-section">
+                        <span class="card-label">Почему подходит</span>
+                        <div class="card-text">Мягкая, сливочно-минеральная версия классики. Идеальный мостик от обычного чая к улуну.</div>
+                    </div>
+                    <div class="card-footer"><span>Температура:</span><span>95°C</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Басянь Улун <span class="beginner-tag">Улун</span></div>
+                    <span class="card-cn">八仙乌龙</span>
+                    <div class="card-section">
+                        <span class="card-label">Почему подходит</span>
+                        <div class="card-text">Яркий, но понятный вкус с цитрусовой кислинкой и бисквитными нотами. Легко заваривать.</div>
+                    </div>
+                    <div class="card-footer"><span>Температура:</span><span>95°C</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Женьшень <span class="beginner-tag">Улун</span></div>
+                    <span class="card-cn">人参乌龙</span>
+                    <div class="card-section">
+                        <span class="card-label">Почему подходит</span>
+                        <div class="card-text">Свежий, травянистый, с обволакивающей сладостью. Не требует долгого настаивания.</div>
+                    </div>
+                    <div class="card-footer"><span>Температура:</span><span>95°C</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Дянь Хун <span class="beginner-tag">Красный чай</span></div>
+                    <span class="card-cn">滇红</span>
+                    <div class="card-section">
+                        <span class="card-label">Почему подходит</span>
+                        <div class="card-text">Мёдо-карамельная сладость, знакомая и тёплая. Не терпкий, прощает ошибки в заваривании.</div>
+                    </div>
+                    <div class="card-footer"><span>Температура:</span><span>90–95°C</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Цзин Хао Дянь Хун <span class="beginner-tag">Красный чай</span></div>
+                    <span class="card-cn">滇红 金猴</span>
+                    <div class="card-section">
+                        <span class="card-label">Почему подходит</span>
+                        <div class="card-text">Медово-цветочный, с яркими сухофруктовыми нотами. Насыщенный, но мягкий и уютный.</div>
+                    </div>
+                    <div class="card-footer"><span>Температура:</span><span>90–95°C</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОСНОВНОЙ КАТАЛОГ -->
     <section id="catalog">
         <div class="container">
             <div class="section-title">
                 <span>精选</span>
-                <h2>Наш Чай</h2>
+                <h2>Полный каталог</h2>
             </div>
 
             <div class="grid">
@@ -502,104 +467,158 @@
                 <div class="card">
                     <div class="card-name">Да Хун Пао Мивэй</div>
                     <span class="card-cn">大红袍 味韵</span>
-                    
                     <div class="card-section">
                         <span class="card-label">Вкус и аромат</span>
                         <div class="card-text">Вкус плотный, сладковатый, чуть терпкий, минеральный, с освежающим послевкусием.</div>
                     </div>
-                    
-                    <div class="card-section">
-                        <span class="card-label">Особенности</span>
-                        <div class="card-text">Мягкая версия классического Да Хин Пао. Для тех, кто только знакомится с улунами.</div>
-                    </div>
-
                     <div class="card-section">
                         <span class="card-label">Заваривание</span>
-                        <div class="card-text">95–100°C · 5 г / 100 мл · 15–20 сек</div>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
                     </div>
-
-                    <div class="card-footer">
-                        <span>Воздействие:</span>
-                        <span>Согревающее, умеренно тонизирующее</span>
-                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Согревающее, умеренно тонизирующее</span></div>
                 </div>
 
                 <div class="card">
                     <div class="card-name">Да Хин Пао 888</div>
                     <span class="card-cn">大红袍 八百八</span>
-                    
                     <div class="card-section">
                         <span class="card-label">Вкус и аромат</span>
                         <div class="card-text">Крепкий, многогранный вкус: от маслянисто-сладковатого к терпкому. Аромат насыщенный, хлебно-цветочный.</div>
                     </div>
-                    
-                    <div class="card-section">
-                        <span class="card-label">Особенности</span>
-                        <div class="card-text">Средняя прожарка. Баланс между мягкостью и глубиной.</div>
-                    </div>
-
                     <div class="card-section">
                         <span class="card-label">Заваривание</span>
-                        <div class="card-text">95–100°C · 5 г / 100 мл · 20–30 сек</div>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
                     </div>
-
-                    <div class="card-footer">
-                        <span>Воздействие:</span>
-                        <span>Расслабляющее, медитативное</span>
-                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Расслабляющее, медитативное</span></div>
                 </div>
 
                 <div class="card">
                     <div class="card-name">Да Хин Пао 100 500</div>
                     <span class="card-cn">大红袍 百年五</span>
-                    
                     <div class="card-section">
                         <span class="card-label">Вкус и аромат</span>
                         <div class="card-text">Аромат насыщенный, хлебно-цветочный, стойкий. Вкус плотный, мягкий, маслянистый. Терпкость только в концентрации.</div>
                     </div>
-                    
-                    <div class="card-section">
-                        <span class="card-label">Особенности</span>
-                        <div class="card-text">Премиальный сорт со старых кустов. Множество проливов с меняющимся вкусом.</div>
-                    </div>
-
                     <div class="card-section">
                         <span class="card-label">Заваривание</span>
-                        <div class="card-text">100°C · 5 г / 100 мл · 10–15 сек, далее +5 сек</div>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
                     </div>
-
-                    <div class="card-footer">
-                        <span>Воздействие:</span>
-                        <span>Тонизирующее, медитативное</span>
-                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Тонизирующее, медитативное</span></div>
                 </div>
 
                 <div class="card">
                     <div class="card-name">Габа Алишань</div>
                     <span class="card-cn">伽巴阿里山</span>
-                    
                     <div class="card-section">
                         <span class="card-label">Вкус и аромат</span>
                         <div class="card-text">Хлебно-пряный аромат, нежный сладковатый вкус с приятным послевкусием.</div>
                     </div>
-                    
-                    <div class="card-section">
-                        <span class="card-label">Особенности</span>
-                        <div class="card-text">ГАБА-ферментация: листья в азоте — усиленная сладость и кремовость.</div>
-                    </div>
-
                     <div class="card-section">
                         <span class="card-label">Заваривание</span>
-                        <div class="card-text">90–95°C · 5 г / 100 мл · 15–25 сек</div>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
                     </div>
-
-                    <div class="card-footer">
-                        <span>Воздействие:</span>
-                        <span>Тонизирующее, медитативное</span>
-                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Тонизирующее, медитативное</span></div>
                 </div>
 
-                <!-- Красный -->
+                <div class="card">
+                    <div class="card-name">Басянь Улун</div>
+                    <span class="card-cn">八仙乌龙</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Букет пряно-цветочный, с фруктовыми, бисквитными и цитрусовыми нотками. Аромат нежный и теплый. Вкус плотный, маслянистый, сладковатый, чуть терпкий, с цитрусовой кислинкой.</div>
+                    </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Тонизирующее</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Да Хун Пао Цин Сян</div>
+                    <span class="card-cn">大红袍 清香</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Первая волна яркая: вкус густой, крепкий, чернослив, абрикос, солодка, карамель. Вторая волна горячая и пряная: мускат, корица, изюм. Третья волна прохладная: гвоздика, инжир, орхидея.</div>
+                    </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Энергия и ясность</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Те Гуань Инь</div>
+                    <span class="card-cn">铁观音</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Нежный цветочный аромат жасмина и османтуса. Вкус мягкий, сладковатый, с долгим освежающим послевкусием.</div>
+                    </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Легкость и гармония</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Женьшень</div>
+                    <span class="card-cn">人参乌龙</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Основу вкуса составляют характерные нотки улуна - свежесть и легкая травянистость. Сладость слегка касаясь, разливается по гортани.</div>
+                    </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Тонизирующее</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">ГАБА Аметист</div>
+                    <span class="card-cn">伽巴紫玉</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Тёмный чай с мягким, обволакивающим вкусом и тонким молочным привкусом. Создаёт ощущение уюта.</div>
+                    </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Расслабляющее</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Чуньлин Еюйнь</div>
+                    <span class="card-cn">春林幽韵</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Букет сложный, травянисто-цветочный, с нотками морских водорослей. Вкус плотный, шелковистый, с кислинкой бергамота.</div>
+                    </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Освежающее, тонизирующее</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Чуньфан Хун Ин</div>
+                    <span class="card-cn">春分红印</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Букет яркий, хлебно-пряный, с нотками жженого солода и карамели. Вкус плотный, минеральный, сладковатый.</div>
+                    </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95°C · Сразу сливать или настаивать 5–10 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Согревающее</span></div>
+                </div>
+
+                <!-- Красный чай -->
                 <div class="category-header">
                     <h3>Красный чай</h3>
                     <span style="font-family:'Noto Serif SC'; opacity:0.5;">红茶</span>
@@ -608,51 +627,43 @@
                 <div class="card">
                     <div class="card-name">Дянь Хун</div>
                     <span class="card-cn">滇红</span>
-                    
                     <div class="card-section">
                         <span class="card-label">Вкус и аромат</span>
-                        <div class="card-text">Мёдо-карамельная сладость с нотами сухофруктов, табака и лёгкой пряности. Аромат тёплый, с тонами патоки и инжира.</div>
+                        <div class="card-text">Мёдо-карамельная сладость с нотами сухофруктов, табака и лёгкой пряности.</div>
                     </div>
-                    
-                    <div class="card-section">
-                        <span class="card-label">Особенности</span>
-                        <div class="card-text">Провинция Юньнань, высокогорные плантации. Крупнолистовой, с золотыми почками.</div>
-                    </div>
-
                     <div class="card-section">
                         <span class="card-label">Заваривание</span>
                         <div class="card-text">90–95°C · 3–4 г / 200 мл · 3–4 мин или проливами 20–30 сек</div>
                     </div>
-
-                    <div class="card-footer">
-                        <span>Воздействие:</span>
-                        <span>Бодрость общения</span>
-                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Бодрость общения</span></div>
                 </div>
 
                 <div class="card">
-                    <div class="card-name">Сяо Чжун</div>
-                    <span class="card-cn">小种</span>
-                    
+                    <div class="card-name">Цзин Хао Дянь Хун</div>
+                    <span class="card-cn">滇红 金猴</span>
                     <div class="card-section">
                         <span class="card-label">Вкус и аромат</span>
-                        <div class="card-text">Дымный, древесный вкус: смола, сушёные ягоды, жжёный сахар. Аромат копчёный, с глубоким сладким послевкусием.</div>
+                        <div class="card-text">Медово-цветочный, с яркими нотами сухофруктов и лёгкой пряности. Аромат насыщенный, с оттенками карамели.</div>
                     </div>
-                    
-                    <div class="card-section">
-                        <span class="card-label">Особенности</span>
-                        <div class="card-text">Фуцзянь. Листья коптили над ольховой щепой — отсюда дымный характер.</div>
-                    </div>
-
                     <div class="card-section">
                         <span class="card-label">Заваривание</span>
-                        <div class="card-text">95–100°C · 4 г / 150 мл · проливы 20–40 сек, до 8 раз</div>
+                        <div class="card-text">90–95°C · 4 г / 150 мл · 3 мин или проливами 20–30 сек</div>
                     </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Мягкая бодрость, согревающее</span></div>
+                </div>
 
-                    <div class="card-footer">
-                        <span>Воздействие:</span>
-                        <span>Легкая эйфория</span>
+                <div class="card">
+                    <div class="card-name">Чжэн Шан Сяо Чжун</div>
+                    <span class="card-cn">正山小种</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Ценители почувствуют нотки корицы и чернослива, вкус фиников и меда, сухофруктов и имбиря. Волшебное лёгкое послевкусие.</div>
                     </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95–100°C · 4 г / 150 мл · проливы 20–40 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Пряное, согревающее</span></div>
                 </div>
 
                 <!-- Пуэр -->
@@ -664,94 +675,126 @@
                 <div class="card">
                     <div class="card-name">Вишневый</div>
                     <span class="card-cn">樱桃普洱</span>
-                    
                     <div class="card-section">
                         <span class="card-label">Вкус и аромат</span>
                         <div class="card-text">Сладкий, округлый вкус: спелая вишня, чёрная смородина. Землистая глубина и мягкая сладость.</div>
                     </div>
-                    
-                    <div class="card-section">
-                        <span class="card-label">Особенности</span>
-                        <div class="card-text">Шу Пуэр с ягодным профилем. Мягкий и доступный — точка входа в мир пуэра.</div>
-                    </div>
-
                     <div class="card-section">
                         <span class="card-label">Заваривание</span>
                         <div class="card-text">100°C · 5 г / 100 мл · 15–30 сек, до 10 проливов</div>
                     </div>
-
-                    <div class="card-footer">
-                        <span>Воздействие:</span>
-                        <span>Ясная бодрость</span>
-                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Ясная бодрость</span></div>
                 </div>
 
                 <div class="card">
                     <div class="card-name">Золотой квадратик</div>
                     <span class="card-cn">金砖</span>
-                    
                     <div class="card-section">
                         <span class="card-label">Вкус и аромат</span>
                         <div class="card-text">Плотный, бархатистый: тёмный шоколад, орехи, выдержанные фрукты. Аромат — кожа, старое дерево.</div>
                     </div>
-                    
-                    <div class="card-section">
-                        <span class="card-label">Особенности</span>
-                        <div class="card-text">Премиальный Шу Пуэр с выдержкой. Раскрывается постепенно, пролив за проливом.</div>
-                    </div>
-
                     <div class="card-section">
                         <span class="card-label">Заваривание</span>
                         <div class="card-text">100°C · 5 г / 100 мл · ополаскивание 5 сек, далее 20–40 сек</div>
                     </div>
-
-                    <div class="card-footer">
-                        <span>Воздействие:</span>
-                        <span>Уверенная бодрость</span>
-                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Уверенная бодрость</span></div>
                 </div>
 
                 <div class="card">
                     <div class="card-name">Красный иероглиф</div>
                     <span class="card-cn">红字</span>
-                    
                     <div class="card-section">
                         <span class="card-label">Вкус и аромат</span>
                         <div class="card-text">Чернослив, сухофрукты, лёгкая дымка и длинное сладкое послевкусие. Аромат — древесные и пряные ноты.</div>
                     </div>
-                    
-                    <div class="card-section">
-                        <span class="card-label">Особенности</span>
-                        <div class="card-text">Авторский Шу Пуэр с красным иероглифом. Оптимальная выдержка — готов к дегустации.</div>
-                    </div>
-
                     <div class="card-section">
                         <span class="card-label">Заваривание</span>
-                        <div class="card-text">100°C · 5 г / 100 мл · 20–40 сек. Ополаскивание обязательно. До 12 проливов.</div>
+                        <div class="card-text">100°C · 5 г / 100 мл · 20–40 сек. Ополаскивание обязательно.</div>
                     </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Глубокое расслабление</span></div>
+                </div>
 
-                    <div class="card-footer">
-                        <span>Воздействие:</span>
-                        <span>Глубокое расслабление</span>
+                <div class="card">
+                    <div class="card-name">Шен Пуэр Белый Дикий</div>
+                    <span class="card-cn">生普 白野</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Аромат впечатляет свежестью и густотой. Вкус немного терпкий с древесными, медовыми и фруктовыми оттенками. Грушевое послевкусие.</div>
                     </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">95–100°C · 5 г / 100 мл · ополаскивание 5 сек, далее 20–40 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Освежающее, тонизирующее</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Дворцовый Шу Пуэр</div>
+                    <span class="card-cn">宫廷熟普</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Бархатистый, землисто-ореховый, с нотами чернослива и горького шоколада. Аромат глубокий, с оттенками старого дерева.</div>
+                    </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">100°C · 5 г / 100 мл · ополаскивание 5 сек, далее 20–30 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Глубокая бодрость, заземляющее</span></div>
+                </div>
+
+                <!-- Зеленый чай -->
+                <div class="category-header">
+                    <h3>Зеленый чай</h3>
+                    <span style="font-family:'Noto Serif SC'; opacity:0.5;">绿茶</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Бай Мао Хоу</div>
+                    <span class="card-cn">白毫猴</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Плотный, сладкий фруктовый аромат. Вкус лёгкий, неяркий, но гармоничный, с едва уловимой фруктовой горчинкой.</div>
+                    </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">75–80°C · 3 г / 150 мл · 1–2 мин или проливы 10–15 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Освежающее, тонизирующее</span></div>
+                </div>
+
+                <!-- Белый чай -->
+                <div class="category-header">
+                    <h3>Белый чай</h3>
+                    <span style="font-family:'Noto Serif SC'; opacity:0.5;">白茶</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-name">Бай Му Дань</div>
+                    <span class="card-cn">白牡丹</span>
+                    <div class="card-section">
+                        <span class="card-label">Вкус и аромат</span>
+                        <div class="card-text">Вкус сочный, яркий, сладкий. Привкус ароматного абрикоса и пряная нотка. Послевкусие с нотками янтарного мёда и свежих фруктов.</div>
+                    </div>
+                    <div class="card-section">
+                        <span class="card-label">Заваривание</span>
+                        <div class="card-text">85–90°C · 3 г / 150 мл · 1–2 мин или проливы 15–20 сек</div>
+                    </div>
+                    <div class="card-footer"><span>Воздействие:</span><span>Мягкое тонизирующее, расслабляющее</span></div>
                 </div>
             </div>
             
-            <!-- Дополнительная кнопка заказа внизу каталога -->
             <div style="text-align: center; margin-top: 50px;">
                 <a href="#order-instruction" class="btn">Как оформить заказ?</a>
             </div>
         </div>
     </section>
 
-    <!-- Order Instruction Section -->
     <section id="order-instruction" style="background: rgba(255,255,255,0.3);">
         <div class="container">
             <div class="section-title">
                 <span>订单</span>
                 <h2>Как заказать чай</h2>
             </div>
-
             <div class="instruction-box">
                 <div class="instruction-step">
                     <div class="instruction-num">壹</div>
@@ -760,7 +803,6 @@
                         <p>Нажмите на кнопку ниже, чтобы перейти в наш электронный каталог. Выберите понравившиеся сорта чая или посуду и добавьте их в корзину.</p>
                     </div>
                 </div>
-
                 <div class="instruction-step">
                     <div class="instruction-num">贰</div>
                     <div class="instruction-content">
@@ -768,7 +810,6 @@
                         <p>В корзине заполните контактные данные (Имя и Телефон). Это необходимо, чтобы мы могли связаться с вами для уточнения деталей доставки.</p>
                     </div>
                 </div>
-
                 <div class="instruction-step">
                     <div class="instruction-num">叁</div>
                     <div class="instruction-content">
@@ -776,15 +817,13 @@
                         <p>Мы свяжемся с вами в ближайшее время, чтобы подтвердить заказ и обсудить удобную доставку или самовывоз.</p>
                     </div>
                 </div>
-
                 <div class="instruction-btn-container">
-                    <a href="https://b2b.moysklad.ru/public/VqzPIaJIRKVu/catalog?categoryId=abe42fec-97a6-11f0-0a80-0df40031ae8e" target="_blank" class="btn" style="background-color: var(--ink-black); color: var(--paper);">Перейти в каталог заказов</a>
+                    <a href="https://b2b.moysklad.ru/public/VqzPIaJIRKVu/catalog?categoryId=abe42fec-97a6-11f0-0a80-0df40031ae8e" target="_blank" rel="noopener noreferrer" class="btn" style="background-color: var(--ink-black); color: var(--paper);">Перейти в каталог заказов</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Culture Section -->
     <section id="culture">
         <div class="container">
             <div class="section-title">
@@ -795,21 +834,21 @@
                 <div>
                     <div class="culture-col-block">
                         <div class="culture-col-title">Откуда пришёл чай</div>
-                        <div class="culture-col-text">Легенда гласит, что император Шэнь Нунь открыл чай случайно — листья упали в кипящую воду. В реальности чай пьют в Китае уже более двух тысяч лет. Сначала как напиток здоровья, затем — как искусство и философия.</div>
+                        <div class="culture-col-text">Легенда гласит, что император Шэнь Нунь открыл чай случайно — листья упали в кипящую воду. В реальности чай пьют в Китае уже более двух тысяч лет.</div>
                     </div>
                     <div class="culture-col-block">
                         <div class="culture-col-title">Почему чай — это культура</div>
-                        <div class="culture-col-text">Чай стал частью китайской души. Его пили поэты и императоры, монахи и торговцы. Он объединял людей за одним столом, становился символом гостеприимства. Пить чай — значит замедлиться и быть здесь.</div>
+                        <div class="culture-col-text">Чай стал частью китайской души. Его пили поэты и императоры, монахи и торговцы. Он объединял людей за одним столом. Пить чай — значит замедлиться и быть здесь.</div>
                     </div>
                 </div>
                 <div>
                     <div class="culture-col-block">
                         <div class="culture-col-title">Чайная церемония</div>
-                        <div class="culture-col-text">Гунфу-ча — не ритуал ради ритуала. Это практика присутствия. Каждое движение осознанно: температура воды, время пролива, подача гостю. Церемония учит вниманию к деталям и уважению к моменту.</div>
+                        <div class="culture-col-text">Гунфу-ча — не ритуал ради ритуала. Это практика присутствия. Каждое движение осознанно: температура воды, время пролива, подача гостю.</div>
                     </div>
                     <div class="culture-col-block">
                         <div class="culture-col-title">Что даёт чай</div>
-                        <div class="culture-col-text">Спокойствие — чай мягко настраивает ум. Внимание — процесс заваривания учит быть в моменте. Общение — заварить чай для гостя — знак уважения. Традицию — быть частью чего-то большего, чем один день.</div>
+                        <div class="culture-col-text">Спокойствие, внимание, общение и традицию. Чай мягко настраивает ум и учит быть в моменте.</div>
                     </div>
                 </div>
             </div>
@@ -819,14 +858,12 @@
         </div>
     </section>
 
-    <!-- Brewing Section -->
     <section id="brewing">
         <div class="container">
             <div class="section-title">
                 <span>冲泡</span>
                 <h2>Как заваривать</h2>
             </div>
-            
             <div class="brew-grid">
                 <div class="brew-step">
                     <div class="brew-step-num">壹</div>
@@ -849,7 +886,6 @@
                     <p>Первый пролив — 15 сек. Каждый следующий — на 5 сек дольше.</p>
                 </div>
             </div>
-
             <div class="steps-list">
                 <div class="step-item">
                     <div class="step-num">伍</div>
@@ -862,13 +898,11 @@
         </div>
     </section>
 
-    <!-- Footer / Contacts -->
     <footer id="contacts">
         <div class="container">
             <div class="section-title" style="margin-bottom: 40px;">
                 <h2 style="color: var(--paper);">Контакты</h2>
             </div>
-            
             <div class="footer-info">
                 <div class="info-item">
                     <h4>Адрес</h4>
@@ -883,21 +917,15 @@
                     <p>Пн–Вс<br>11:00 — 22:00</p>
                 </div>
             </div>
-
-            <div class="copyright">
-                © 2025 ТАЙГА · Путь вкуса · Путь тишины
-            </div>
+            <div class="copyright">© 2025 ТАЙГА · Путь вкуса · Путь тишины</div>
         </div>
     </footer>
 
     <script>
-        // Плавная прокрутка для якорей
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
             });
         });
     </script>
